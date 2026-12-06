@@ -237,7 +237,29 @@ body.landing main { padding: 0 0 32px; }
     linear-gradient(180deg, rgba(11, 16, 13, 0.2) 0%, rgba(11, 16, 13, 0.85) 100%);
 }
 
-.hero .wrap { padding: 56px 0 48px; }
+.hero .wrap {
+  padding: 56px 0 48px;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
+  gap: 32px;
+}
+
+.hero-feature { display: none; }
+
+.hero-feature .device {
+  width: min(280px, 100%);
+  margin: 0 0 8px auto;
+}
+
+@media (min-width: 980px) {
+  .hero .wrap {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 48px;
+    align-items: end;
+  }
+  .hero-feature { display: block; }
+}
 
 .kicker {
   margin: 0 0 8px;
@@ -260,7 +282,7 @@ body.landing main { padding: 0 0 32px; }
   font-size: clamp(20px, 2.6vw, 28px);
   line-height: 1.25;
   color: var(--amber);
-  max-width: 22ch;
+  max-width: 28ch;
   font-weight: 600;
 }
 
